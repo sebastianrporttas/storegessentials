@@ -96,6 +96,7 @@ header button{border:2px solid var(--ink);background:none;border-radius:99px;min
 #pasos h3{font-size:24px;margin-bottom:6px}
 .pago{display:grid;gap:14px;margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}.pago div{border-radius:20px;padding:22px}.pago div:first-child{background:var(--pink);color:#fff}.pago div:last-child{background:var(--bg)}.pago h3{font-size:26px;margin-bottom:8px}
 #mayor{background:var(--teal);color:#fff}#mayor .tr{display:grid;gap:12px;margin:24px 0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#mayor .tr p{border-top:3px solid var(--sun);padding-top:10px;font-weight:600}#mayor .tr b{display:block;font:400 34px/1.1 Caprasimo,serif}
+.mues{display:flex;gap:10px;flex-wrap:wrap;align-content:center;justify-content:center;aspect-ratio:3/4;background:var(--line);border-radius:16px;padding:16px}.mues i{width:56px;height:56px;border-radius:50%;border:3px solid #fff}
 #mayor .btn{background:var(--sun);color:#24131f;max-width:420px;margin-top:20px}
 details{border-bottom:1px solid var(--line)}summary{min-height:60px;padding:16px 0;font-weight:800;cursor:pointer;font-size:18px}details p{padding-bottom:18px;max-width:65ch}
 footer{background:#24131f;color:#fff}footer .w{padding-bottom:150px}footer .w{display:grid;gap:12px}footer b{font:400 26px Caprasimo,serif}footer a{color:#fff;display:inline-block;padding-block:8px}
@@ -107,7 +108,7 @@ footer{background:#24131f;color:#fff}footer .w{padding-bottom:150px}footer .w{di
 <section id="dicen" class="band"><div class="w"><h2>Lo que nos escriben al recibirlas</h2><div class="tt"><blockquote>“Ya recibí las batolas, bonitas. Gracias.”</blockquote><blockquote>“Muy bonitas, súper bien, gracias.”</blockquote><blockquote>“Ya me llegó el pedido, gracias y feliz Navidad.”</blockquote><blockquote>“Muy lindas. Gracias.”</blockquote></div><p style="margin-top:16px">Mensajes de clientas por WhatsApp y Messenger. No ponemos sus nombres para cuidar su privacidad.</p></div></section>
 <section id="mayor" class="band"><div class="w"><h2>¿Las quieres para vender?</h2><p style="margin-top:12px;max-width:60ch">Desde 6 batolas pagas precio mayorista. Puedes mezclar modelos y colores.</p>
 <div class="tr" id="tramos"></div>
-<p style="max-width:62ch">En compras al por mayor el flete se cobra aparte, según tu ciudad, y se paga por anticipado para despachar. Las batolas las puedes pagar al recibir.</p><a class="btn" id="waMayor" target="_blank" rel="noopener">Preguntar por ventas al por mayor</a></div></section>
+<p style="max-width:62ch">El envío cuesta $25.000 por todo el pedido, a cualquier ciudad. Apartas con $50.000 por Nequi y el resto lo pagas al recibir. Por ejemplo, 6 batolas son $210.000 más $25.000 de envío: $235.000 en total.</p><a class="btn" id="waMayor" target="_blank" rel="noopener">Preguntar por ventas al por mayor</a></div></section>
 <section class="band"><div class="w"><h2 style="margin-bottom:14px">Antes de comprar</h2>
 <details open><summary>¿Me va a quedar?</summary><p>Son de talla única y se ajustan de S a XXL. Las batolas miden 1 metro de largo y la tela es chalis. Al pedir nos dices qué talla usas y lo confirmamos contigo antes de enviar.</p></details>
 <details><summary>¿Llega la que escogí?</summary><p>Sí. Antes de despachar confirmamos contigo el modelo y el color, y te enviamos la foto del empaque y la guía.</p></details>
@@ -116,7 +117,7 @@ footer{background:#24131f;color:#fff}footer .w{padding-bottom:150px}footer .w{di
 <details><summary>¿Puedo mezclar modelos y colores?</summary><p>Sí, los que quieras. El precio baja igual.</p></details>
 <details><summary>¿Desde dónde despachan?</summary><p>Desde Ibagué a toda Colombia. Leticia y San Andrés tienen un recargo de $15.000.</p></details>
 <details><summary>¿Cuánto se demora?</summary><p>De 2 a 4 días hábiles en ciudades principales y hasta 5 en municipios.</p></details>
-<details><summary>¿Tengo que pagar el envío?</summary><p>No. De 1 a 5 batolas, el precio que ves ya incluye el envío. Solo en compras al por mayor, desde 6, el flete va aparte.</p></details>
+<details><summary>¿Tengo que pagar el envío?</summary><p>No. De 1 a 5 batolas, el precio que ves ya incluye el envío. Al por mayor, desde 6, se suman $25.000 por todo el pedido.</p></details>
 <details><summary>¿Y si me arrepiento?</summary><p>Escríbenos por WhatsApp dentro de los 5 días hábiles siguientes a la entrega. La prenda debe volver sin uso, y el transporte de regreso lo paga quien devuelve.</p></details>
 </div></section></main>
 <footer class="band"><div class="w"><b>StoregEssentials</b><p>Moda fresca y colorida para sentirte tú.</p><p><a id="waPie" target="_blank" rel="noopener">WhatsApp 323 698 8643</a><br><a href="https://www.instagram.com/storgessentials" target="_blank" rel="noopener">Instagram @storgessentials</a></p><p style="font-size:14px">Usamos una herramienta de Meta para contar las visitas y mejorar nuestros anuncios. Tus datos de entrega no se comparten con ella.</p></div></footer>
@@ -148,11 +149,15 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:1
 const C={
   whatsapp:'573236988643',
   precio:{1:70000,2:130000,3:160000,4:200000,5:250000},           // envío incluido
-  mayor:[[6,35000],[12,30000],[24,26000]],                        // desde cuántas, precio c/u (flete aparte)
+  mayor:[[6,35000],[12,30000],[24,26000]],                        // desde cuántas, precio c/u (envío aparte)
+  envioMayor:25000,                                                // envío fijo por pedido mayorista, a cualquier ciudad
+  anticipo:50000,                                                  // lo que paga la mayorista por Nequi para apartar
   descuento:.10,                                                   // pago anticipado, de 1 a 5 batolas
   nequi:'312 427 1621'                                             // número para pagos anticipados
 };
 const M=[
+ ['tambora','Tambora',{roja:20,'azul-clara':20,negra:20}],
+ ['collar','Collar',{roja:20,amarilla:20,negra:20,blanca:20,azul:10,rosada:10,vinotinto:10}],
  ['corazon','Corazón',{fucsia:2,'azul-rey':3,turquesa:2,naranja:4,roja:4}],
  ['palmera','Palmera',{blanca:10,negra:3,roja:1}],
  ['elegancia','Elegancia',{'azul-claro':5,rosada:2,negra:2,vinotinto:1,'azul-oscuro':1,cafe:1}],
@@ -160,22 +165,22 @@ const M=[
  ['guajira','Guajira',{verde:3,naranja:3,roja:4,morada:1}],
  ['africa','África',{amarilla:2,aguamarina:2,negra:2,blanca:2,roja:1}],
  ['tesoro','Tesoro',{amarilla:1,negra:1}]];
-const PRONTO=[['collar-roja','Collar'],['tambora-roja','Tambora']];   // sin unidades todavía: al llegar, pásalas a M con sus cantidades
-const K={fucsia:['#c2106b','#fff'],rosada:['#a8325f','#fff'],roja:['#b90f1c','#fff'],vinotinto:['#6d1023','#fff'],naranja:['#b93c0b','#fff'],amarilla:['#f7c21a','#24131f'],verde:['#08707a','#fff'],turquesa:['#08707a','#fff'],aguamarina:['#0a6ea8','#fff'],azul:['#1b4fb8','#fff'],'azul-rey':['#1f3fa8','#fff'],'azul-claro':['#b9d4f5','#24131f'],'azul-oscuro':['#1b2350','#fff'],morada:['#75207f','#fff'],cafe:['#8a5a3c','#fff'],blanca:['#e3ecec','#24131f'],negra:['#211c24','#fff']};
+const SINFOTO=[['Tambora',{rosada:20,amarilla:20,'azul-oscura':20}],['Collar',{verde:10}]];   // sí hay unidades, falta la foto: al tenerla, pásalas a M
+const K={fucsia:['#c2106b','#fff'],rosada:['#a8325f','#fff'],roja:['#b90f1c','#fff'],vinotinto:['#6d1023','#fff'],naranja:['#b93c0b','#fff'],amarilla:['#f7c21a','#24131f'],verde:['#08707a','#fff'],turquesa:['#08707a','#fff'],aguamarina:['#0a6ea8','#fff'],azul:['#1b4fb8','#fff'],'azul-rey':['#1f3fa8','#fff'],'azul-claro':['#b9d4f5','#24131f'],'azul-oscuro':['#1b2350','#fff'],'azul-oscura':['#1b2350','#fff'],'azul-clara':['#0f74c4','#fff'],morada:['#75207f','#fff'],cafe:['#8a5a3c','#fff'],blanca:['#e3ecec','#24131f'],negra:['#211c24','#fff']};
 const PASTEL={rosada:{elegancia:'#f0c9c0'},cafe:{elegancia:'#c99f80'}};
 const NK={cafe:'café',aguamarina:'azul aguamarina',turquesa:'azul turquesa'},nk=k=>NK[k]||k.replace('-',' ');
-const FAM={azul:['azul','azul-rey','azul-claro','azul-oscuro','aguamarina','turquesa'],roja:['roja','vinotinto'],rosada:['rosada','fucsia'],naranja:['naranja'],amarilla:['amarilla'],blanca:['blanca'],negra:['negra'],verde:['verde'],morada:['morada'],cafe:['cafe']};
+const FAM={azul:['azul','azul-rey','azul-claro','azul-clara','azul-oscuro','aguamarina','turquesa'],roja:['roja','vinotinto'],rosada:['rosada','fucsia'],naranja:['naranja'],amarilla:['amarilla'],blanca:['blanca'],negra:['negra'],verde:['verde'],morada:['morada'],cafe:['cafe']};
 const tipo=m=>m==='elegancia'?'Vestido':'Batola';
 const $=i=>document.getElementById(i),pl=n=>'$'+Math.round(n).toLocaleString('es-CO'),cap=k=>{const s=nk(k);return s[0].toUpperCase()+s.slice(1)};
 const T={};M.forEach(([id,n,c])=>Object.entries(c).forEach(([k,s])=>T[id+'-'+k]={id:id+'-'+k,m:id,n,k,s}));
 const L=Object.values(T);
-let S={m:'corazon',k:'fucsia',f:'',bag:{},paso:1,pago:'',d:{}};
+let S={m:'tambora',k:'roja',f:'',bag:{},paso:1,pago:'',d:{}};
 try{const b=JSON.parse(localStorage.getItem('se-pedido')||'{}');for(const i in b)if(T[i]&&b[i]>0)S.bag[i]=Math.min(b[i]|0,T[i].s)}catch{}
 const img=(t,x='')=>`<img src="fotos/${t.id}.webp" alt="${tipo(t.m)} ${t.n} ${nk(t.k)}" width="720" height="960" ${x}>`;
 const sw=(k,m)=>`<i style="background:${k==='blanca'?'#fff':PASTEL[k]?.[m]||K[k][0]}"></i>`;
 const cnt=()=>Object.values(S.bag).reduce((a,b)=>a+b,0);
 const cu=n=>C.mayor.filter(x=>n>=x[0]).pop()?.[1];
-const tot=()=>{const n=cnt(),M=n>=6,sub=n?(M?n*cu(n):C.precio[n]):0,des=!M&&S.pago==='ya'?sub*C.descuento:0;return{n,M,sub,des,t:sub-des}};
+const tot=()=>{const n=cnt(),M=n>=6,sub=n?(M?n*cu(n):C.precio[n]):0,des=!M&&S.pago==='ya'?sub*C.descuento:0,env=M?C.envioMayor:0;return{n,M,sub,des,env,t:sub-des+env}};
 const mide=(ev,x)=>{try{window.fbq&&fbq('track',ev,x)}catch{}};
 const wa=t=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
 
@@ -192,29 +197,29 @@ function boton(){const t=T[S.m+'-'+S.k],q=S.bag[t.id]||0;$('stock').textContent=
 function muro(){
   const ks=Object.keys(FAM).filter(k=>L.some(t=>FAM[k].includes(t.k)));
   $('filtro').innerHTML=`<button data-f="" aria-pressed="${!S.f}" style="padding-left:16px">Todos</button>`+ks.map(k=>`<button data-f="${k}" aria-pressed="${S.f===k}">${sw(k)}${cap(k)}</button>`).join('');
-  $('muro').innerHTML=L.filter(t=>!S.f||FAM[S.f].includes(t.k)).map(t=>{const q=S.bag[t.id]||0;return`<article><button class="ver" data-v="${t.id}" aria-label="Ver ${tipo(t.m)} ${t.n} ${nk(t.k)} en grande">${img(t,'loading="lazy"')}<h3>${t.n} ${nk(t.k)}</h3></button><p>${t.s===1?'Queda 1':`Quedan ${t.s}`}</p><button class="btn" data-a="${t.id}" ${q>=t.s?'disabled':''}>${q?`Llevas ${q}`:'La quiero'}</button></article>`}).join('')+(S.f?'':PRONTO.map(([f,n])=>`<article class="pronto"><img src="fotos/${f}.webp" alt="Batola ${n}" width="720" height="960" loading="lazy"><h3>${n}</h3><p>Viene en camino, en varios colores</p><a class="btn" target="_blank" rel="noopener" href="${wa('Hola, avísenme cuando llegue la Batola '+n+'.')}">Avísame</a></article>`).join(''));
+  $('muro').innerHTML=L.filter(t=>!S.f||FAM[S.f].includes(t.k)).map(t=>{const q=S.bag[t.id]||0;return`<article><button class="ver" data-v="${t.id}" aria-label="Ver ${tipo(t.m)} ${t.n} ${nk(t.k)} en grande">${img(t,'loading="lazy"')}<h3>${t.n} ${nk(t.k)}</h3></button><p>${t.s===1?'Queda 1':`Quedan ${t.s}`}</p><button class="btn" data-a="${t.id}" ${q>=t.s?'disabled':''}>${q?`Llevas ${q}`:'La quiero'}</button></article>`}).join('')+(S.f?'':SINFOTO.map(([n,c])=>{const q=Object.keys(c),t=q.map(nk).join(', ').replace(/, ([^,]*)$/,' y $1');return`<article class="pronto"><div class="mues">${q.map(k=>sw(k)).join('')}</div><h3>${n} ${t}</h3><p>También hay. Te mandamos la foto por WhatsApp.</p><a class="btn" target="_blank" rel="noopener" href="${wa('Hola, quiero ver la foto de la batola '+n+' en '+t+'.')}">Pedir la foto</a></article>`}).join(''));
 }
-const consejo=n=>n===0?'':n<5?`Agrega una más y pagas ${pl(C.precio[n+1])} por las ${n+1}.`:n===5?`Con una más pasas a precio mayorista: ${pl(cu(6))} cada una, con flete aparte.`:n<12?`Desde 12, cada una te queda en ${pl(cu(12))}.`:n<24?`Desde 24, cada una te queda en ${pl(cu(24))}.`:'Tienes el mejor precio mayorista.';
+const consejo=n=>n===0?'':n<5?`Agrega una más y pagas ${pl(C.precio[n+1])} por las ${n+1}.`:n===5?`Con una más pasas a precio mayorista: ${pl(cu(6))} cada una, más ${pl(C.envioMayor)} de envío por todo el pedido.`:n<12?`Desde 12, cada una te queda en ${pl(cu(12))}.`:n<24?`Desde 24, cada una te queda en ${pl(cu(24))}.`:'Tienes el mejor precio mayorista.';
 function guardar(){try{localStorage.setItem('se-pedido',JSON.stringify(S.bag))}catch{}}
 function pintar(){const r=tot();document.querySelectorAll('.n').forEach(e=>e.textContent=r.n);$('barra').hidden=!r.n;$('tb').textContent=pl(r.sub);boton();muro();guardar()}
 function mas(id,d=1){const t=T[id],q=Math.max(0,Math.min(t.s,(S.bag[id]||0)+d));if(q)S.bag[id]=q;else delete S.bag[id];if(d>0)mide('AddToCart',{content_name:`${t.n} ${nk(t.k)}`,content_ids:[id],content_type:'product',value:C.precio[1],currency:'COP'});pintar();$('aviso').textContent=d>0?`Agregada: ${t.n} ${nk(t.k)}. ${consejo(cnt())}`:'';clearTimeout(reloj);reloj=setTimeout(()=>$('aviso').textContent='',6000)}
 
 let reloj;
-const resumen=()=>{const r=tot();return`<div class="res"><p><span>${r.n} ${r.n===1?'batola':'batolas'}${r.M?` a ${pl(cu(r.n))}`:''}</span><span>${pl(r.sub)}</span></p>${r.des?`<p><span>Descuento por pagar ya</span><span>−${pl(r.des)}</span></p>`:''}<p><span>Envío</span><span>${r.M?'Flete aparte, según ciudad':'Incluido'}</span></p><p class="t"><span>Total${r.M?' sin flete':''}</span><span>${pl(r.t)}</span></p></div>`};
-const PG={recibir:'Pago al recibir',ya:'Pago ya',flete:'Pago el flete ahora y las batolas al recibir',todo:'Pago todo ahora'};
+const resumen=()=>{const r=tot();return`<div class="res"><p><span>${r.n} ${r.n===1?'batola':'batolas'}${r.M?` a ${pl(cu(r.n))}`:''}</span><span>${pl(r.sub)}</span></p>${r.des?`<p><span>Descuento por pagar ya</span><span>−${pl(r.des)}</span></p>`:''}<p><span>Envío</span><span>${r.M?pl(r.env):'Incluido'}</span></p><p class="t"><span>Total</span><span>${pl(r.t)}</span></p></div>`};
+const PG={recibir:'Pago al recibir',ya:'Pago ya',anticipo:`Anticipo de ${pl(C.anticipo)} ahora y el resto al recibir`,todo:'Pago todo ahora'};
 function caja(){
   const r=tot(),c=$('cuerpo'),p=$('pie');
   if(!r.n){S.paso=1;$('tit').textContent='Tu pedido';c.innerHTML='<p>Aún no has escogido ninguna batola. Toca La quiero en la que más te guste.</p>';p.innerHTML='<button class="btn" data-x="cerrar">Ver batolas</button>';return}
-  if(r.M!==(S.pago==='flete'||S.pago==='todo'))S.pago=r.M?'flete':'recibir';
+  if(r.M!==(S.pago==='anticipo'||S.pago==='todo'))S.pago=r.M?'anticipo':'recibir';
   if(!r.M&&S.paso>1&&!S.pago)S.pago='ya';
   const q=tot();
   if(S.paso===1){$('tit').textContent='Tu pedido';
     c.innerHTML=Object.entries(S.bag).map(([i,n])=>{const t=T[i];return`<div class="it">${img(t)}<div><b>${t.n}</b>${cap(t.k)}</div><div class="mm"><button data-d="-1" data-i="${i}" aria-label="Quitar una ${t.n} ${nk(t.k)}">−</button><span>${n}</span><button data-d="1" data-i="${i}" ${n>=t.s?'disabled':''} aria-label="Agregar otra ${t.n} ${nk(t.k)}">+</button></div></div>`}).join('')+`<p class="tip">${consejo(r.n)}</p>`+resumen();
     p.innerHTML='<button class="btn" data-x="2">Continuar</button><button class="paso2" data-x="cerrar">Agregar otra batola</button>'}
   else if(S.paso===2){$('tit').textContent='¿Cómo quieres pagar?';
-    const o=r.M?[['flete','Pago el flete ahora',pl(r.sub)+' al recibir','Te decimos el valor del flete para tu ciudad y lo pagas por Nequi o con llave. Las batolas las pagas al recibir.'],['todo','Pago todo ahora',pl(r.sub)+' + flete','Te decimos el flete y pagas todo por Nequi o con llave.']]
+    const o=r.M?[['anticipo',`Aparto con ${pl(C.anticipo)}`,pl(r.t-C.anticipo)+' al recibir',`Pagas ${pl(C.anticipo)} por Nequi o con llave y el resto al mensajero cuando llegue.`],['todo','Pago todo ahora',pl(r.t),'Pagas el total por Nequi o con llave.']]
       :[['ya','Pago ya y ahorro '+pl(r.sub*C.descuento),pl(r.sub*(1-C.descuento)),'Por Nequi o con llave. Te confirmamos el pedido, pagas y nos envías el comprobante.'],['recibir','Pago al recibir',pl(r.sub),'No pagas nada hoy. Le pagas al mensajero cuando llegue.']];
-    c.innerHTML=o.map(x=>`<label class="op"><input type="radio" name="pago" value="${x[0]}" ${S.pago===x[0]?'checked':''}><b>${x[1]}</b><strong>${x[2]}</strong><span>${x[3]}</span></label>`).join('')+`<p>${r.M?'El flete de compras al por mayor va aparte.':'El envío ya está incluido en los dos precios.'}</p>`;
+    c.innerHTML=o.map(x=>`<label class="op"><input type="radio" name="pago" value="${x[0]}" ${S.pago===x[0]?'checked':''}><b>${x[1]}</b><strong>${x[2]}</strong><span>${x[3]}</span></label>`).join('')+`<p>${r.M?`Ya sumamos el envío: ${pl(C.envioMayor)} por todo el pedido, a cualquier ciudad.`:'El envío ya está incluido en los dos precios.'}</p>`;
     p.innerHTML='<button class="btn" data-x="3">Continuar</button><button class="paso2" data-x="1">Volver</button>'}
   else{$('tit').textContent='¿A dónde la enviamos?';const d=S.d,e=s=>(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
     c.innerHTML=`<form class="cp" id="fm" novalidate>
@@ -223,11 +228,11 @@ function caja(){
 <label>Ciudad o municipio y departamento<input id="ciudad" autocomplete="address-level2" value="${e(d.ciudad)}"></label>
 <label>Dirección y barrio<textarea id="dir" rows="2" autocomplete="street-address">${e(d.dir)}</textarea></label>
 <label>¿Qué talla usas normalmente?<select id="talla">${['','S','M','L','XL','XXL','Más de XXL','No estoy segura'].map(t=>`<option value="${t}" ${d.talla===t?'selected':''}>${t||'Toca para escoger'}</option>`).join('')}</select></label>
-<label class="ok"><input type="checkbox" id="ok" ${d.ok?'checked':''}><span>Autorizo el uso de mis datos para preparar y entregar este pedido.</span></label></form>${resumen()}${S.pago==='recibir'?`<p>Forma de pago: <b>${PG[S.pago]}</b></p>`:`<div class="neq"><b>${PG[S.pago]}</b><p>1. Envía tu pedido por WhatsApp.</p><p>2. Cuando te confirmemos ${r.M?'el valor del flete':'que está disponible'}, paga a este Nequi:</p><div><strong>${C.nequi}</strong><button type="button" id="copiar">Copiar número</button></div><p>Está a nombre de <b>Mayra Alejandra Porras Vargas</b>.</p><p>3. Mándanos el comprobante por WhatsApp.</p><p>¿Prefieres pagar con llave? Te la damos por WhatsApp.</p></div>`}<p class="err" id="err" role="alert"></p>`;
+<label class="ok"><input type="checkbox" id="ok" ${d.ok?'checked':''}><span>Autorizo el uso de mis datos para preparar y entregar este pedido.</span></label></form>${resumen()}${S.pago==='recibir'?`<p>Forma de pago: <b>${PG[S.pago]}</b></p>`:`<div class="neq"><b>${PG[S.pago]}</b><p>1. Envía tu pedido por WhatsApp.</p><p>2. Cuando te confirmemos que está disponible, paga ${S.pago==='anticipo'?`los ${pl(C.anticipo)}`:pl(r.t)} a este Nequi:</p><div><strong>${C.nequi}</strong><button type="button" id="copiar">Copiar número</button></div><p>Está a nombre de <b>Mayra Alejandra Porras Vargas</b>.</p><p>3. Mándanos el comprobante por WhatsApp.</p><p>¿Prefieres pagar con llave? Te la damos por WhatsApp.</p></div>`}<p class="err" id="err" role="alert"></p>`;
     p.innerHTML=`<a class="btn" id="enviar" target="_blank" rel="noopener" href="#">Enviar pedido por WhatsApp</a><p style="font-size:15px;text-align:center">Se abre WhatsApp con todo escrito. Solo tocas enviar.</p><button class="paso2" data-x="2">Volver</button>`;link()}
 }
 function mensaje(){const r=tot(),d=S.d;return['PEDIDO WEB','',...Object.entries(S.bag).map(([i,n])=>`• ${n} ${tipo(T[i].m)} ${T[i].n} ${nk(T[i].k)}`),'',
-  `Total${r.M?' sin flete':' con envío incluido'}: ${pl(r.t)}`+(r.des?` (ya con ${C.descuento*100}% de descuento)`:''),`Forma de pago: ${PG[S.pago]}`,r.M?'Por favor díganme el valor del flete.':S.pago==='ya'?'Quiero pagar por Nequi o con llave. Quedo pendiente de la confirmación.':'','',
+  r.M?`Batolas: ${pl(r.sub)}\nEnvío: ${pl(r.env)}\nTotal: ${pl(r.t)}`:`Total con envío incluido: ${pl(r.t)}`+(r.des?` (ya con ${C.descuento*100}% de descuento)`:''),`Forma de pago: ${PG[S.pago]}`,S.pago==='anticipo'?`Al recibir pago: ${pl(r.t-C.anticipo)}`:S.pago!=='recibir'?'Quiero pagar por Nequi o con llave. Quedo pendiente de la confirmación.':'','',
   `Nombre: ${d.nombre||''}`,`Celular: ${d.cel||''}`,`Ciudad: ${d.ciudad||''}`,`Dirección: ${d.dir||''}`,`Talla que uso: ${d.talla||''}`].join('\n').replace(/\n{3,}/g,'\n\n')}
 function link(){if($('enviar'))$('enviar').href=wa(mensaje())}
 const ir=n=>{S.paso=n;caja();$('cuerpo').scrollTop=0};
