@@ -156,8 +156,8 @@ const C={
   nequi:'312 427 1621'                                             // número para pagos anticipados
 };
 const M=[
- ['tambora','Tambora',{roja:20,'azul-clara':20,negra:20}],
- ['collar','Collar',{roja:20,amarilla:20,negra:20,blanca:20,azul:10,rosada:10,vinotinto:10}],
+ ['tambora','Tambora',{roja:20,'azul-clara':20,negra:20,rosada:20,amarilla:20,'azul-oscura':20}],
+ ['collar','Collar',{roja:20,amarilla:20,negra:20,blanca:20,azul:10,rosada:10,vinotinto:10,verde:10}],
  ['corazon','Corazón',{fucsia:2,'azul-rey':3,turquesa:2,naranja:4,roja:4}],
  ['palmera','Palmera',{blanca:10,negra:3,roja:1}],
  ['elegancia','Elegancia',{'azul-claro':5,rosada:1,negra:1,vinotinto:1,'azul-oscuro':1,cafe:1}],
@@ -165,11 +165,11 @@ const M=[
  ['guajira','Guajira',{verde:3,naranja:3,roja:4,morada:1}],
  ['africa','África',{amarilla:2,aguamarina:2,negra:2,blanca:2,roja:1}],
  ['tesoro','Tesoro',{amarilla:1,negra:1}]];
-const SINFOTO=[['Tambora',{rosada:20,amarilla:20,'azul-oscura':20}],['Collar',{verde:10}]];   // sí hay unidades, falta la foto: al tenerla, pásalas a M
-const K={fucsia:['#c2106b','#fff'],rosada:['#a8325f','#fff'],roja:['#b90f1c','#fff'],vinotinto:['#6d1023','#fff'],naranja:['#b93c0b','#fff'],amarilla:['#f7c21a','#24131f'],verde:['#08707a','#fff'],turquesa:['#08707a','#fff'],aguamarina:['#0a6ea8','#fff'],azul:['#1b4fb8','#fff'],'azul-rey':['#1f3fa8','#fff'],'azul-claro':['#b9d4f5','#24131f'],'azul-oscuro':['#1b2350','#fff'],'azul-oscura':['#1b2350','#fff'],'azul-clara':['#0f74c4','#fff'],morada:['#75207f','#fff'],cafe:['#8a5a3c','#fff'],blanca:['#e3ecec','#24131f'],negra:['#211c24','#fff']};
+const SINFOTO=[];   // colores con unidades pero sin foto, por ejemplo ['Collar',{verde:10}]
+const K={fucsia:['#c2106b','#fff'],rosada:['#a8325f','#fff'],roja:['#b90f1c','#fff'],vinotinto:['#6d1023','#fff'],naranja:['#b93c0b','#fff'],amarilla:['#f7c21a','#24131f'],verde:['#08707a','#fff'],turquesa:['#08707a','#fff'],aguamarina:['#0a6ea8','#fff'],azul:['#1b4fb8','#fff'],'azul-rey':['#1f3fa8','#fff'],'azul-claro':['#b9d4f5','#24131f'],'azul-oscuro':['#1b2350','#fff'],'azul-oscura':['#1f34b0','#fff'],'azul-clara':['#0f74c4','#fff'],morada:['#75207f','#fff'],cafe:['#8a5a3c','#fff'],blanca:['#e3ecec','#24131f'],negra:['#211c24','#fff']};
 const PASTEL={rosada:{elegancia:'#f0c9c0'},cafe:{elegancia:'#c99f80'}};
 const NK={cafe:'café',aguamarina:'azul aguamarina',turquesa:'azul turquesa'},nk=k=>NK[k]||k.replace('-',' ');
-const FAM={azul:['azul','azul-rey','azul-claro','azul-clara','azul-oscuro','aguamarina','turquesa'],roja:['roja','vinotinto'],rosada:['rosada','fucsia'],naranja:['naranja'],amarilla:['amarilla'],blanca:['blanca'],negra:['negra'],verde:['verde'],morada:['morada'],cafe:['cafe']};
+const FAM={azul:['azul','azul-rey','azul-claro','azul-clara','azul-oscuro','azul-oscura','aguamarina','turquesa'],roja:['roja','vinotinto'],rosada:['rosada','fucsia'],naranja:['naranja'],amarilla:['amarilla'],blanca:['blanca'],negra:['negra'],verde:['verde'],morada:['morada'],cafe:['cafe']};
 const tipo=m=>m==='elegancia'?'Vestido':'Batola';
 const $=i=>document.getElementById(i),pl=n=>'$'+Math.round(n).toLocaleString('es-CO'),cap=k=>{const s=nk(k);return s[0].toUpperCase()+s.slice(1)};
 const T={};M.forEach(([id,n,c])=>Object.entries(c).forEach(([k,s])=>T[id+'-'+k]={id:id+'-'+k,m:id,n,k,s}));
