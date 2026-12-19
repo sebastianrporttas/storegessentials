@@ -23,7 +23,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .w{max-width:1160px;margin:auto;padding-inline:18px}.band{padding-block:clamp(36px,6vw,72px)}
 .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;width:100%;padding:10px 22px;border:0;border-radius:16px;background:var(--pink);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1210112405334398');fbq('init','1210112405334398');fbq('track','PageView');
+</script>
+</head><body>
 
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--bg)}
@@ -93,7 +98,7 @@ header button{border:2px solid var(--ink);background:none;border-radius:99px;min
 #mayor{background:var(--teal);color:#fff}#mayor .tr{display:grid;gap:12px;margin:24px 0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#mayor .tr p{border-top:3px solid var(--sun);padding-top:10px;font-weight:600}#mayor .tr b{display:block;font:400 34px/1.1 Caprasimo,serif}
 #mayor .btn{background:var(--sun);color:#24131f;max-width:420px;margin-top:20px}
 details{border-bottom:1px solid var(--line)}summary{min-height:60px;padding:16px 0;font-weight:800;cursor:pointer;font-size:18px}details p{padding-bottom:18px;max-width:65ch}
-footer{background:#24131f;color:#fff}footer .w{display:grid;gap:12px}footer b{font:400 26px Caprasimo,serif}footer a{color:#fff;display:inline-block;padding-block:8px}
+footer{background:#24131f;color:#fff}footer .w{padding-bottom:150px}footer .w{display:grid;gap:12px}footer b{font:400 26px Caprasimo,serif}footer a{color:#fff;display:inline-block;padding-block:8px}
 </style>
 <section id="pasos" class="band"><div class="w"><h2>Comprar es así de fácil</h2>
 <ol><li><h3>Escoge</h3><p>Toca el color que te gusta y el botón La quiero.</p></li><li><h3>Di cómo pagas</h3><p>Al recibir en tu casa, o desde ya con descuento.</p></li><li><h3>Envía tu pedido</h3><p>Escribes tu dirección y todo nos llega por WhatsApp, listo para confirmar.</p></li></ol>
@@ -114,7 +119,7 @@ footer{background:#24131f;color:#fff}footer .w{display:grid;gap:12px}footer b{fo
 <details><summary>¿Tengo que pagar el envío?</summary><p>No. De 1 a 5 batolas, el precio que ves ya incluye el envío. Solo en compras al por mayor, desde 6, el flete va aparte.</p></details>
 <details><summary>¿Y si me arrepiento?</summary><p>Escríbenos por WhatsApp dentro de los 5 días hábiles siguientes a la entrega. La prenda debe volver sin uso, y el transporte de regreso lo paga quien devuelve.</p></details>
 </div></section></main>
-<footer class="band"><div class="w"><b>StoregEssentials</b><p>Moda fresca y colorida para sentirte tú.</p><p><a id="waPie" target="_blank" rel="noopener">WhatsApp 323 698 8643</a><br><a href="https://www.instagram.com/storgessentials" target="_blank" rel="noopener">Instagram @storgessentials</a></p></div></footer>
+<footer class="band"><div class="w"><b>StoregEssentials</b><p>Moda fresca y colorida para sentirte tú.</p><p><a id="waPie" target="_blank" rel="noopener">WhatsApp 323 698 8643</a><br><a href="https://www.instagram.com/storgessentials" target="_blank" rel="noopener">Instagram @storgessentials</a></p><p style="font-size:14px">Usamos una herramienta de Meta para contar las visitas y mejorar nuestros anuncios. Tus datos de entrega no se comparten con ella.</p></div></footer>
 
 <style>
 #barra{position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px max(18px,env(safe-area-inset-left)) 12px}#barra .btn{max-width:1124px;margin:auto;justify-content:space-between}#aviso{max-width:1124px;margin:0 auto 8px;font-weight:600;font-size:16px}#aviso:empty{display:none}[hidden]{display:none!important}
@@ -171,6 +176,7 @@ const sw=(k,m)=>`<i style="background:${k==='blanca'?'#fff':PASTEL[k]?.[m]||K[k]
 const cnt=()=>Object.values(S.bag).reduce((a,b)=>a+b,0);
 const cu=n=>C.mayor.filter(x=>n>=x[0]).pop()?.[1];
 const tot=()=>{const n=cnt(),M=n>=6,sub=n?(M?n*cu(n):C.precio[n]):0,des=!M&&S.pago==='ya'?sub*C.descuento:0;return{n,M,sub,des,t:sub-des}};
+const mide=(ev,x)=>{try{window.fbq&&fbq('track',ev,x)}catch{}};
 const wa=t=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
 
 function vestidor(){
@@ -191,7 +197,7 @@ function muro(){
 const consejo=n=>n===0?'':n<5?`Agrega una más y pagas ${pl(C.precio[n+1])} por las ${n+1}.`:n===5?`Con una más pasas a precio mayorista: ${pl(cu(6))} cada una, con flete aparte.`:n<12?`Desde 12, cada una te queda en ${pl(cu(12))}.`:n<24?`Desde 24, cada una te queda en ${pl(cu(24))}.`:'Tienes el mejor precio mayorista.';
 function guardar(){try{localStorage.setItem('se-pedido',JSON.stringify(S.bag))}catch{}}
 function pintar(){const r=tot();document.querySelectorAll('.n').forEach(e=>e.textContent=r.n);$('barra').hidden=!r.n;$('tb').textContent=pl(r.sub);boton();muro();guardar()}
-function mas(id,d=1){const t=T[id],q=Math.max(0,Math.min(t.s,(S.bag[id]||0)+d));if(q)S.bag[id]=q;else delete S.bag[id];pintar();$('aviso').textContent=d>0?`Agregada: ${t.n} ${nk(t.k)}. ${consejo(cnt())}`:'';clearTimeout(reloj);reloj=setTimeout(()=>$('aviso').textContent='',6000)}
+function mas(id,d=1){const t=T[id],q=Math.max(0,Math.min(t.s,(S.bag[id]||0)+d));if(q)S.bag[id]=q;else delete S.bag[id];if(d>0)mide('AddToCart',{content_name:`${t.n} ${nk(t.k)}`,content_ids:[id],content_type:'product',value:C.precio[1],currency:'COP'});pintar();$('aviso').textContent=d>0?`Agregada: ${t.n} ${nk(t.k)}. ${consejo(cnt())}`:'';clearTimeout(reloj);reloj=setTimeout(()=>$('aviso').textContent='',6000)}
 
 let reloj;
 const resumen=()=>{const r=tot();return`<div class="res"><p><span>${r.n} ${r.n===1?'batola':'batolas'}${r.M?` a ${pl(cu(r.n))}`:''}</span><span>${pl(r.sub)}</span></p>${r.des?`<p><span>Descuento por pagar ya</span><span>−${pl(r.des)}</span></p>`:''}<p><span>Envío</span><span>${r.M?'Flete aparte, según ciudad':'Incluido'}</span></p><p class="t"><span>Total${r.M?' sin flete':''}</span><span>${pl(r.t)}</span></p></div>`};
@@ -239,13 +245,13 @@ $('abrir').onclick=$('abrir2').onclick=abrir;$('cerrar').onclick=()=>$('dlg').cl
 $('dlg').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),d=e.target.closest('[data-d]');
   if(d){mas(d.dataset.i,+d.dataset.d);$('aviso').textContent='';caja()}
   else if(e.target.closest('#copiar')){const b=$('copiar');(navigator.clipboard?.writeText(C.nequi.replace(/\s/g,''))||Promise.reject()).then(()=>b.textContent='Copiado',()=>b.textContent='Cópialo a mano')}
-  else if(x){x.dataset.x==='cerrar'?$('dlg').close():ir(+x.dataset.x)}
+  else if(x){x.dataset.x==='cerrar'?$('dlg').close():ir(+x.dataset.x);if(x.dataset.x==='2'&&x.classList.contains('btn')){const r=tot();mide('InitiateCheckout',{num_items:r.n,value:r.t,currency:'COP'})}}
   else if(e.target.closest('#enviar')){
     const D=S.d,F={nombre:(D.nombre||'').trim().length>2,cel:(D.cel||'').replace(/\D/g,'').length>=10,ciudad:(D.ciudad||'').trim().length>2,dir:(D.dir||'').trim().length>5,talla:!!D.talla,ok:!!D.ok};
     const N={nombre:'tu nombre',cel:'un celular de 10 números',ciudad:'tu ciudad',dir:'tu dirección',talla:'tu talla',ok:'marcar la autorización de datos'},m=Object.keys(F).filter(k=>!F[k]);
     Object.keys(F).forEach(k=>$(k).closest('label').classList.toggle('mal',!F[k]));
     $('err').textContent=m.length?'Falta '+m.map(k=>N[k]).join(', ')+'.':'';
-    if(m.length){e.preventDefault();$(m[0]).focus()}else link()}
+    if(m.length){e.preventDefault();$(m[0]).focus()}else{link();const r=tot();mide('Lead',{content_name:r.M?'Pedido mayorista':'Pedido detal',num_items:r.n,value:r.t,currency:'COP'})}}
 });
 $('dlg').addEventListener('change',e=>{if(e.target.name==='pago')S.pago=e.target.value});
 $('dlg').addEventListener('input',e=>{const t=e.target;if(t.closest('#fm')){S.d[t.id]=t.type==='checkbox'?t.checked:t.value;t.closest('label').classList.remove('mal');$('err').textContent='';link()}});
@@ -253,6 +259,7 @@ $('dlg').addEventListener('submit',e=>e.preventDefault());
 $('esc').innerHTML=Object.entries(C.precio).map(([n,p])=>`<li><b>${n} ${n==='1'?'batola':'batolas'}</b><span style="width:${60+40*(p/n)/70000}%"><strong>${pl(p)}</strong>${n==='1'?'':`${pl(p/n)} c/u`}</span></li>`).join('');
 $('tramos').innerHTML=C.mayor.map(([d,p],i)=>`<p><b>${pl(p)}</b>cada una, ${C.mayor[i+1]?`de ${d} a ${C.mayor[i+1][0]-1}`:`desde ${d}`}</p>`).join('');
 $('waMayor').href=wa('Hola, quiero comprar batolas al por mayor. Mi ciudad es: ');$('waPie').href=wa('Hola, quiero conocer más sobre las batolas.');
+$('waMayor').addEventListener('click',()=>mide('Contact',{content_name:'Mayorista'}));$('waPie').addEventListener('click',()=>mide('Contact',{content_name:'Preguntas'}));
 const ini=x=>{if(x&&x.bag)S=x;vestidor();pintar();if(x&&x.abierto){caja();$('dlg').showModal()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,abierto:$('dlg').open}));hot?.ready?hot.ready(ini):ini(hot?.data);
 }
