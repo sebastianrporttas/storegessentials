@@ -120,7 +120,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:60px;padding:16px
 footer{background:#24131f;color:#fff}footer .w{padding-bottom:150px}footer .w{display:grid;gap:12px}footer b{font:400 26px Caprasimo,serif}footer a{color:#fff;display:inline-block;padding-block:8px}
 </style>
 <section id="pasos" class="band" data-b="Haz tu pedido aquí"><div class="w"><h2>Comprar es así de fácil</h2>
-<ol><li><h3>Escoge</h3><p>Toca el color que te gusta y el botón La quiero.</p></li><li><h3>Di cómo pagas</h3><p>Al recibir en tu casa, o desde ya con descuento.</p></li><li><h3>Envía tu pedido</h3><p>Escribes tu dirección y todo nos llega por WhatsApp, listo para confirmar.</p></li></ol>
+<ol><li><h3>Escoge</h3><p>Toca el color que te gusta y el botón La quiero.</p></li><li><h3>Di cómo pagas</h3><p>Al recibir en tu casa, o desde ya con descuento.</p></li><li><h3>Envía tu pedido</h3><p>Se abre WhatsApp con tu pedido escrito. Ahí nos das tu dirección y confirmamos.</p></li></ol>
 <div class="pago"><div><h3>Paga por anticipado, con 10% de descuento</h3><p>Una batola cuesta $70.000 y te queda en $63.000. Pagas por Nequi o con llave, y te enviamos la foto del empaque y la guía. Somos una tienda con más de 5 años de trayectoria.</p></div><div><h3>Paga al recibir</h3><p>No pagas nada hoy. Cuando llegue el paquete, le pagas al mensajero el valor exacto de tu pedido.</p></div></div></div></section>
 <style>#dicen .tt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:22px;padding:18px 10px;border-radius:20px;background:#f4f0e9}#dicen .tt img{height:auto;max-width:100%;border-radius:10px;display:block}#dicen .tt img.m{background:#fff}#dicen figure{margin:0 0 14px;max-width:680px}@media(max-width:560px){#dicen .tt img.l{display:none}}#dicen .fotos{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:22px 0 18px;padding:0;list-style:none}#dicen .fotos:empty{display:none}#dicen .fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}#dicen .fotos p{margin:8px 0 0;font-size:16px}</style>
 <section id="dicen" class="band" data-b="Yo también la quiero"><div class="w"><h2>Testimonios reales de nuestras clientas</h2><ul class="fotos"></ul><figure><div class="tt"><img src="assets/testimonios/1.webp" width="240" height="92" loading="lazy" alt="Captura de WhatsApp: Muy lindas. Gracias"><img class="m" src="assets/testimonios/2.webp" width="368" height="70" loading="lazy" alt="Captura de Messenger: Muy bonitas super bien gracias"><img src="assets/testimonios/3.webp" width="314" height="56" loading="lazy" alt="Captura de WhatsApp: Ya me llegó. Muchas gracias"><img class="l" src="assets/testimonios/4.webp" width="606" height="58" loading="lazy" alt="Captura de WhatsApp: Si Sra muy bonito se ve. No lo he destapado pues es para un regalo"></div></figure><p>Capturas de nuestros chats de WhatsApp y Messenger, sin nombres ni teléfonos para cuidar a cada clienta. <span id="nb" hidden>Quienes nos envían su foto reciben un bono para su próxima compra.</span></p></div></section><script>fetch('assets/testimonios/lista.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{const d=document.getElementById('dicen'),t=d.querySelector('.tt'),f=d.querySelector('.fotos');L.forEach(x=>{const i=new Image();i.src='assets/testimonios/'+x.archivo;i.alt=x.texto;i.loading='lazy';if(x.tipo==='foto'){const li=document.createElement('li'),p=document.createElement('p');p.textContent=x.texto;li.append(i,p);f.append(li);document.getElementById('nb').hidden=false}else{if(x.ancho)i.width=x.ancho;t.prepend(i)}})}).catch(()=>{})</script>
@@ -242,29 +242,20 @@ function caja(){
   const r=tot(),c=$('cuerpo'),p=$('pie');
   if(!r.n){S.paso=1;$('tit').textContent='Tu pedido';c.innerHTML='<p>Aún no has escogido ninguna batola. Toca La quiero en la que más te guste.</p>';p.innerHTML='<button class="btn" data-x="cerrar">Ver batolas</button>';return}
   if(r.M!==(S.pago==='anticipo'||S.pago==='todo'))S.pago=r.M?'anticipo':'recibir';
-  if(!r.M&&S.paso>1&&!S.pago)S.pago='ya';
+  if(!r.M&&S.paso>1&&!S.pago)S.pago='recibir';
   const q=tot();
   if(S.paso===1){$('tit').textContent='Tu pedido';
     c.innerHTML=Object.entries(S.bag).map(([i,n])=>{const t=T[i];return`<div class="it">${img(t)}<div><b>${t.n}</b>${cap(t.k)}</div><div class="mm"><button data-d="-1" data-i="${i}" aria-label="Quitar una ${t.n} ${nk(t.k)}">−</button><span>${n}</span><button data-d="1" data-i="${i}" ${n>=t.s?'disabled':''} aria-label="Agregar otra ${t.n} ${nk(t.k)}">+</button></div></div>`}).join('')+`<p class="tip">${consejo(r.n)}</p>`+resumen();
     p.innerHTML='<button class="btn" data-x="2">Continuar</button><button class="paso2" data-x="cerrar">Agregar otra batola</button>'}
   else if(S.paso===2){$('tit').textContent='¿Cómo quieres pagar?';
     const o=r.M?[['anticipo',`Aparto con ${pl(C.anticipo)}`,pl(r.t-C.anticipo)+' al recibir',`Pagas ${pl(C.anticipo)} por Nequi o con llave y el resto al mensajero cuando llegue.`],['todo','Pago todo ahora',pl(r.t),'Pagas el total por Nequi o con llave.']]
-      :[['ya','Pago anticipado, con 10% de descuento',pl(r.sub*(1-C.descuento)),'Por Nequi o con llave. Te confirmamos el pedido, pagas y te enviamos la foto del empaque y la guía. Llevamos más de 5 años en el mercado.'],['recibir','Pago al recibir',pl(r.sub),'No pagas nada hoy. Le pagas al mensajero cuando llegue.']];
+      :[['recibir','Pago al recibir',pl(r.sub),'No pagas nada hoy. Le pagas al mensajero cuando llegue.'],['ya','Pago anticipado, con 10% de descuento',pl(r.sub*(1-C.descuento)),'Por Nequi o con llave. Te confirmamos el pedido, pagas y te enviamos la foto del empaque y la guía. Llevamos más de 5 años en el mercado.']];
     c.innerHTML=o.map(x=>`<label class="op"><input type="radio" name="pago" value="${x[0]}" ${S.pago===x[0]?'checked':''}><b>${x[1]}</b><strong>${x[2]}</strong><span>${x[3]}</span></label>`).join('')+`<p>${r.M?`Ya sumamos el envío: ${pl(C.envioMayor)} por todo el pedido, a cualquier ciudad.`:'El envío ya está incluido en los dos precios.'}</p>`;
-    p.innerHTML='<button class="btn" data-x="3">Continuar</button><button class="paso2" data-x="1">Volver</button>'}
-  else{$('tit').textContent='¿A dónde la enviamos?';const d=S.d,e=s=>(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-    c.innerHTML=`<form class="cp" id="fm" novalidate>
-<label>Tu nombre y apellido<input id="nombre" autocomplete="name" value="${e(d.nombre)}"></label>
-<label>Tu celular<small>Para avisarte cuando salga tu pedido</small><input id="cel" type="tel" inputmode="numeric" autocomplete="tel-national" value="${e(d.cel)}"></label>
-<label>Ciudad o municipio y departamento<input id="ciudad" autocomplete="address-level2" value="${e(d.ciudad)}"></label>
-<label>Dirección y barrio<textarea id="dir" rows="2" autocomplete="street-address">${e(d.dir)}</textarea></label>
-<label>¿Qué talla usas normalmente?<select id="talla">${['','S','M','L','XL','XXL','Más de XXL','No estoy segura'].map(t=>`<option value="${t}" ${d.talla===t?'selected':''}>${t||'Toca para escoger'}</option>`).join('')}</select></label>
-<label class="ok"><input type="checkbox" id="ok" ${d.ok?'checked':''}><span>Autorizo el uso de mis datos para preparar y entregar este pedido.</span></label></form>${resumen()}${S.pago==='recibir'?`<p>Forma de pago: <b>${PG[S.pago]}</b></p>`:`<div class="neq"><b>${PG[S.pago]}</b><p>1. Envía tu pedido por WhatsApp.</p><p>2. Cuando te confirmemos que está disponible, paga ${S.pago==='anticipo'?`los ${pl(C.anticipo)}`:pl(r.t)} a este Nequi:</p><div><strong>${C.nequi}</strong><button type="button" id="copiar">Copiar número</button></div><p>Está a nombre de <b>Mayra Alejandra Porras Vargas</b>.</p><p>3. Mándanos el comprobante por WhatsApp.</p><p>¿Prefieres pagar con llave? Te la damos por WhatsApp.</p></div>`}<p class="err" id="err" role="alert"></p>`;
-    p.innerHTML=`<a class="btn" id="enviar" target="_blank" rel="noopener" href="#">Enviar pedido por WhatsApp</a><p style="font-size:15px;text-align:center">Se abre WhatsApp con todo escrito. Solo tocas enviar.</p><button class="paso2" data-x="2">Volver</button>`;link()}
+    p.innerHTML='<a class="btn" id="enviar" target="_blank" rel="noopener" href="#">Enviar pedido por WhatsApp</a><p style="font-size:15px;text-align:center">Se abre WhatsApp con tu pedido escrito. Ahí nos das tu dirección.</p><button class="paso2" data-x="1">Volver</button>';link()}
 }
 function mensaje(){const r=tot(),d=S.d;return['PEDIDO WEB','',...Object.entries(S.bag).map(([i,n])=>`• ${n} ${tipo(T[i].m)} ${T[i].n} ${nk(T[i].k)}`),'',
   r.M?`Batolas: ${pl(r.sub)}\nEnvío: ${pl(r.env)}\nTotal: ${pl(r.t)}`:`Total con envío incluido: ${pl(r.t)}`+(r.des?` (ya con ${C.descuento*100}% de descuento)`:''),`Forma de pago: ${PG[S.pago]}`,S.pago==='anticipo'?`Al recibir pago: ${pl(r.t-C.anticipo)}`:S.pago!=='recibir'?'Quiero pagar por Nequi o con llave. Quedo pendiente de la confirmación.':'','',
-  `Nombre: ${d.nombre||''}`,`Celular: ${d.cel||''}`,`Ciudad: ${d.ciudad||''}`,`Dirección: ${d.dir||''}`,`Talla que uso: ${d.talla||''}`].join('\n').replace(/\n{3,}/g,'\n\n')}
+  '¿Me ayudas con el envío? Te doy mis datos por aquí.'].join('\n').replace(/\n{3,}/g,'\n\n')}
 function link(){if($('enviar'))$('enviar').href=wa(mensaje())}
 const ir=n=>{S.paso=n;caja();$('cuerpo').scrollTop=0};
 const abrir=()=>{S.paso=1;caja();if(!$('dlg').open)$('dlg').showModal()};
@@ -289,13 +280,9 @@ $('dlg').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),d=e.t
   else if(e.target.closest('#copiar')){const b=$('copiar');(navigator.clipboard?.writeText(C.nequi.replace(/\s/g,''))||Promise.reject()).then(()=>b.textContent='Copiado',()=>b.textContent='Cópialo a mano')}
   else if(x){x.dataset.x==='cerrar'?$('dlg').close():ir(+x.dataset.x);if(x.dataset.x==='2'&&x.classList.contains('btn')){const r=tot();mide('InitiateCheckout',{num_items:r.n,value:r.t,currency:'COP'})}}
   else if(e.target.closest('#enviar')){
-    const D=S.d,F={nombre:(D.nombre||'').trim().length>2,cel:(D.cel||'').replace(/\D/g,'').length>=10,ciudad:(D.ciudad||'').trim().length>2,dir:(D.dir||'').trim().length>5,talla:!!D.talla,ok:!!D.ok};
-    const N={nombre:'tu nombre',cel:'un celular de 10 números',ciudad:'tu ciudad',dir:'tu dirección',talla:'tu talla',ok:'marcar la autorización de datos'},m=Object.keys(F).filter(k=>!F[k]);
-    Object.keys(F).forEach(k=>$(k).closest('label').classList.toggle('mal',!F[k]));
-    $('err').textContent=m.length?'Falta '+m.map(k=>N[k]).join(', ')+'.':'';
-    if(m.length){e.preventDefault();$(m[0]).focus()}else{link();const r=tot();mide('Lead',{content_name:r.M?'Pedido mayorista':'Pedido detal',num_items:r.n,value:r.t,currency:'COP'})}}
+    link();const r=tot();mide('Lead',{content_name:r.M?'Pedido mayorista':'Pedido detal',num_items:r.n,value:r.t,currency:'COP'})}
 });
-$('dlg').addEventListener('change',e=>{if(e.target.name==='pago')S.pago=e.target.value});
+$('dlg').addEventListener('change',e=>{if(e.target.name==='pago'){S.pago=e.target.value;link()}});
 $('dlg').addEventListener('input',e=>{const t=e.target;if(t.closest('#fm')){S.d[t.id]=t.type==='checkbox'?t.checked:t.value;t.closest('label').classList.remove('mal');$('err').textContent='';link()}});
 $('dlg').addEventListener('submit',e=>e.preventDefault());
 $('esc').innerHTML=Object.entries(C.precio).map(([n,p])=>`<li><b>${n} ${n==='1'?'batola':'batolas'}</b><span style="width:${60+40*(p/n)/70000}%"><strong>${pl(p)}</strong>${n==='1'?'':`${pl(p/n)} c/u`}</span></li>`).join('');
