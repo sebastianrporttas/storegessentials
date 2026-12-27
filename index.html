@@ -91,8 +91,6 @@ header button{border:1px solid var(--ink);background:none;border-radius:4px;min-
 <li><figure><img src="assets/detalle-corazon.jpg" alt="Batola Corazón roja" width="520" height="520" loading="lazy"></figure><h3>Una sola talla</h3><p>Se ajusta de la S a la XXL. No tienes que adivinar.</p></li>
 <li><figure><img src="assets/detalle-ruedo.jpg" alt="Ruedo estampado de la batola Collar azul" width="520" height="520" loading="lazy"></figure><h3>Tela chalis</h3><p>Fresca y liviana, con dibujos hasta el ruedo. Mide 1 metro de largo.</p></li>
 </ul></div></section>
-<style>#blanco{background:var(--bg);color:#2a1a1f}#blanco .w{display:grid;gap:20px;align-items:center}#blanco img{width:100%;height:340px;object-fit:cover;object-position:50% 28%;border-radius:4px}#blanco p{margin:10px 0 18px;max-width:46ch}@media(min-width:760px){#blanco .w{grid-template-columns:1fr 1.2fr}#blanco img{height:460px}}</style>
-<section id="blanco" class="band" data-b="Comprar aquí" hidden><div class="w"><img src="fotos/palmera-blanca.webp" alt="Batola Palmera blanca" width="720" height="960" loading="lazy"><div><h2>Recibe el 2027 de blanco</h2><p>La Palmera blanca es fresca, suelta y lista para la noche del 31. Pídela pronto: en estos días las transportadoras se demoran más.</p><button class="btn" id="ablanco">Quiero la blanca</button></div></div></section>
 <section id="combo" class="band" data-b="Arma tu combo aquí"><div class="w"><div><h2>Lleva más y cada una te sale mejor</h2><p style="margin-top:12px">Mezcla modelos y colores como quieras. El precio baja solo cuando las agregas, y el envío ya está incluido.</p></div><ul id="esc"></ul></div></section>
 
 <style>
@@ -286,8 +284,6 @@ $('cols').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.k=b.dataset.k
 $('mods').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.m=b.dataset.m;const x=$('mods').scrollLeft;vestidor();$('mods').scrollLeft=x;$('mods').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 $('add').onclick=()=>mas(S.m+'-'+S.k);
 {let x0=null;const f=$('foto');f.addEventListener('pointerdown',e=>x0=e.clientX);f.addEventListener('dragstart',e=>e.preventDefault());addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)<35)return;const ks=Object.keys(M.find(x=>x[0]===S.m)[2]);S.k=ks[(ks.indexOf(S.k)+(d<0?1:-1)+ks.length)%ks.length];vestidor()})}
-if(new Date()<new Date('2026-12-28T00:00:00-05:00'))$('blanco').hidden=false;
-$('ablanco').onclick=()=>{S.m='palmera';S.k='blanca';vestidor();mas('palmera-blanca')};
 $('filtro').onclick=e=>{const b=e.target.closest('[data-f]');if(b){S.f=b.dataset.f;const x=$('filtro').scrollLeft;muro();$('filtro').scrollLeft=x}};
 $('muro').onclick=e=>{const a=e.target.closest('[data-a]'),v=e.target.closest('[data-v]');if(a)mas(a.dataset.a);else if(v){const t=T[v.dataset.v];S.m=t.m;S.k=t.k;vestidor();scrollTo({top:0})}};
 $('abrir').onclick=abrir;
