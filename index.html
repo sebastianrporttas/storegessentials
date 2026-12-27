@@ -166,6 +166,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:1
 .gel{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.gel legend{font-weight:700;margin-bottom:8px}.gel label{display:flex!important;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-weight:600!important}.gel label:has(:checked){border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}.gel input{width:20px!important;height:20px;min-height:0!important;accent-color:var(--pink)}
 .cp .op{gap:4px 12px;font-weight:400}.cp .op input{width:24px;min-height:0;height:24px}
 .dos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.voz{display:grid;gap:10px}.voz h3,.cp h3{font-size:22px}.voz div{background:#f4f0e9;border-radius:6px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.voz img{max-width:100%;height:auto;border-radius:8px}
+.fin{text-align:center;display:grid;gap:10px;justify-items:center;padding-top:6px}.fin svg{width:76px;height:76px;padding:19px 16px 19px 22px;border-radius:50%;background:#1fae57;fill:#fff}.fin h3{font-size:27px}.fin2{border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:12px}.fin2 button{min-height:50px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:700}.fin2 textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px;font-size:15px;background:var(--bg);resize:vertical}.btn.cl{background:none;color:inherit;border:2px solid var(--ink)}
 .neq{background:var(--sun);color:#2a1a1f;border-radius:16px;padding:16px;display:grid;gap:8px}.neq>b{font-size:19px}.neq div{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.neq strong{font:600 28px/1.1 'Bodoni Moda',Georgia,serif;white-space:nowrap}.neq button{min-height:48px;border:2px solid #2a1a1f;border-radius:12px;background:none;font-weight:700;padding:0 16px}
 .pie{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:4px}
 </style>
@@ -177,6 +178,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:1
 {
 /* ====== CONFIGURACIÓN: aquí se cambian precios, descuento, inventario y pagos ====== */
 const C={
+  guardar:'',                                                      // dirección que guarda cada pedido en la hoja de Google; vacía = no guarda
   whatsapp:'573107761309',
   precio:{1:70000,2:130000,3:160000,4:200000,5:250000},           // envío incluido
   mayor:[[6,35000],[12,30000],[24,26000]],                        // desde cuántas, precio c/u (envío aparte)
@@ -260,7 +262,7 @@ function caja(){
       +`<form id="fm" class="cp" novalidate><h3>¿A dónde lo enviamos?</h3>${cam('nom','Nombre y apellido','autocomplete="name" placeholder="Como aparece en tu cédula"')}${cam('cel','WhatsApp','type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567"','<small>Te escribimos ahí para confirmar tu pedido.</small>')}<div class="dos"><label for="dep">Departamento<select id="dep"><option value="">Escoge uno</option>${Object.keys(CO).map(x=>`<option ${d.dep===x?'selected':''}>${x}</option>`).join('')}</select></label><label for="ciu">Ciudad o municipio<input id="ciu" list="lciu" value="${esc(d.ciu)}" autocomplete="off" placeholder="Escribe y escoge"><datalist id="lciu"></datalist></label></div>${cam('dir','Dirección','autocomplete="street-address" placeholder="Calle o carrera, número, apartamento"')}${cam('bar','Barrio o punto de referencia','placeholder="Ej.: barrio Centro, frente al parque"')}<p id="ent"></p></form>
       <div class="cp"><h3>¿Cómo quieres pagar?</h3>${o.map(x=>`<label class="op"><input type="radio" name="pago" value="${x[0]}" ${S.pago===x[0]?'checked':''}><b>${x[1]}</b><strong>${x[2]}</strong><span>${x[3]}</span></label>`).join('')}</div>
       <div class="voz"><h3>Lo que dicen nuestras clientas</h3><div><img src="assets/testimonios/1.webp" width="240" height="92" alt="Captura de WhatsApp: Muy lindas. Gracias"><img src="assets/testimonios/3.webp" width="314" height="56" alt="Captura de WhatsApp: Ya me llegó. Muchas gracias"><img src="assets/testimonios/2.webp" width="368" height="70" alt="Captura de Messenger: Muy bonitas super bien gracias" style="background:#fff"></div></div><p style="font-size:15px">Al enviar tu pedido nos autorizas a usar estos datos solo para confirmarlo y entregártelo.</p>`;
-    p.innerHTML=`<p class="err" id="err" role="alert"></p><a class="btn" id="enviar" target="_blank" rel="noopener" href="#">Enviar mi pedido</a><p style="font-size:15px;text-align:center">Se abre WhatsApp con tu pedido listo. Solo toca enviar.</p><button class="paso2" data-x="1">Volver</button>`;ciudades();link()}
+    p.innerHTML=`<p class="err" id="err" role="alert"></p><a class="btn" id="enviar" rel="noopener" href="#">Enviar mi pedido</a><p style="font-size:15px;text-align:center">Se abre WhatsApp con tu pedido listo. Solo toca enviar.</p><button class="paso2" data-x="1">Volver</button>`;ciudades();link()}
 }
 const esc=t=>String(t||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 let CO={'Bogotá D.C.':['Bogotá'],Tolima:['Ibagué']};
@@ -274,8 +276,17 @@ function mensaje(){const r=tot(),d=S.d;return['PEDIDO WEB','',...Object.entries(
   r.M?`Batolas: ${pl(r.sub)}\nEnvío: ${pl(r.env)}\nTotal: ${pl(r.t)}`:`Total con envío${r.env?'':' incluido'}: ${pl(r.t)}`+(r.des?` (ya con ${C.descuento*100}% de descuento)`:''),`Forma de pago: ${PG[S.pago]}`,S.pago==='anticipo'?`Al recibir pago: ${pl(r.t-C.anticipo)}`:S.pago!=='recibir'?'Quiero pagar por Nequi o con llave. Quedo pendiente de la confirmación.':'','',
   C.regalo&&!r.M?`REGALO GRATIS ESCOGIDO: ${d.regalo||'por escoger'}`:'','','DATOS DE ENVÍO',`Nombre: ${d.nom||''}`,`Celular: ${d.cel||''}`,`Ciudad: ${d.ciu||''}, ${d.dep||''}`,`Dirección: ${d.dir||''}`,`Barrio o referencia: ${d.bar||''}`].join('\n').replace(/\n{3,}/g,'\n\n')}
 function link(){if($('enviar'))$('enviar').href=wa(mensaje())}
+/* Después de tocar Enviar: recuerda el pedido hasta que la clienta diga que ya lo mandó */
+const VE='se-enviado',leer=()=>{try{const x=JSON.parse(localStorage.getItem(VE)||'null');return x&&Date.now()-x.t<864e5?x:null}catch{return null}};
+let ult=null;const pend=()=>ult||leer();
+function enviado(){const m=mensaje(),r=tot(),d=S.d;ult={t:Date.now(),id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m};try{localStorage.setItem(VE,JSON.stringify(ult))}catch{}
+  if(C.guardar)try{const b=JSON.stringify({id:ult.id,nombre:d.nom,celular:d.cel,departamento:d.dep,ciudad:d.ciu,direccion:d.dir,barrio:d.bar,pedido:Object.entries(S.bag).map(([i,n])=>`${n} ${T[i].n} ${nk(T[i].k)}`).join(', '),cantidad:r.n,total:r.t,pago:PG[S.pago],regalo:r.M?'':d.regalo||''});if(!navigator.sendBeacon?.(C.guardar,b))fetch(C.guardar,{method:'POST',mode:'no-cors',keepalive:true,body:b})}catch{}}
+function falta1(){const x=pend();if(!x)return false;$('tit').textContent='Falta un paso';
+  $('cuerpo').innerHTML=`<div class="fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500 21.500 12 3 3.500v6.600L15 12 3 13.900z"/></svg><h3>Envía el mensaje en WhatsApp</h3><p>Tu pedido ya está escrito. Toca el botón verde de enviar para que nos llegue.</p></div><a class="btn" id="otra" rel="noopener" href="${wa(x.m)}">Abrir WhatsApp</a><div class="fin2"><p><b>¿No se abre WhatsApp?</b> Copia tu pedido y envíalo al <b>310 776 1309</b>.</p><button id="cop" type="button">Copiar mi pedido</button><textarea id="txt" readonly aria-label="Tu pedido" rows="7">${esc(x.m)}</textarea></div>`;
+  $('pie').innerHTML='<button class="btn cl" id="ya" type="button">Ya lo envié</button><button class="paso2" id="corr" type="button">Cambiar mi pedido</button>';return true}
+const vuelve=()=>{if(leer()&&!$('dlg').open){ult=leer();falta1();$('dlg').showModal()}else if($('dlg').open&&ult)falta1()};
 const ir=n=>{S.paso=n;caja();$('cuerpo').scrollTop=0};
-const abrir=()=>{S.paso=1;caja();if(!$('dlg').open)$('dlg').showModal()};
+const abrir=()=>{ult=null;try{localStorage.removeItem(VE)}catch{}S.paso=1;caja();if(!$('dlg').open)$('dlg').showModal()};
 
 $('cols').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.k=b.dataset.k;vestidor();$('cols').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 $('mods').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.m=b.dataset.m;const x=$('mods').scrollLeft;vestidor();$('mods').scrollLeft=x;$('mods').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
@@ -299,10 +310,14 @@ $('dlg').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),d=e.t
   else if(e.target.closest('#copiar')){const b=$('copiar');(navigator.clipboard?.writeText(C.nequi.replace(/\s/g,''))||Promise.reject()).then(()=>b.textContent='Copiado',()=>b.textContent='Cópialo a mano')}
   else if(x){x.dataset.x==='cerrar'?$('dlg').close():ir(+x.dataset.x);if(x.dataset.x==='2'&&x.classList.contains('btn')){const r=tot();mide('InitiateCheckout',{num_items:r.n,value:r.t,currency:'COP'})}}
   else if(e.target.closest('#enviar')){if(falta()){e.preventDefault();return}
-    link();const r=tot();mide('Lead',{content_name:r.M?'Pedido mayorista':'Pedido detal',num_items:r.n,value:r.t,currency:'COP'})}
+    link();if(matchMedia('(min-width:900px) and (pointer:fine)').matches)$('enviar').target='_blank';const r=tot();mide('Lead',{content_name:r.M?'Pedido mayorista':'Pedido detal',num_items:r.n,value:r.t,currency:'COP'});enviado();setTimeout(falta1,700)}
+  else if(e.target.closest('#cop')){const t=$('txt'),b=$('cop'),ok=()=>b.textContent='Copiado. Pégalo en WhatsApp';t.focus();t.select();t.setSelectionRange(0,9999);let c=false;try{c=document.execCommand('copy')}catch{}if(c)ok();else(navigator.clipboard?.writeText(t.value)||Promise.reject()).then(ok,()=>b.textContent='Mantén oprimido el texto y cópialo')}
+  else if(e.target.closest('#ya')){ult=null;try{localStorage.removeItem(VE)}catch{}S.bag={};S.paso=1;pintar();$('tit').textContent='Gracias por tu compra';$('cuerpo').innerHTML='<p>Te escribimos por WhatsApp para confirmar el modelo, el color y la dirección antes de despachar.</p>';$('pie').innerHTML='<button class="btn" data-x="cerrar">Volver a la tienda</button>'}
+  else if(e.target.closest('#corr')){ult=null;try{localStorage.removeItem(VE)}catch{}ir(cnt()?2:1)}
 });
 $('dlg').addEventListener('change',e=>{const n=e.target.name,i=e.target.id;if(n==='pago'){S.pago=e.target.value;const y=$('cuerpo').scrollTop;caja();$('cuerpo').scrollTop=y}else if(n==='regalo'){S.d.regalo=e.target.value;$('errg').textContent='';$('err').textContent='';link()}else if(i==='dep'){S.d.dep=e.target.value;S.d.ciu=S.d.dep==='Bogotá D.C.'?'Bogotá':'';const y=$('cuerpo').scrollTop;caja();$('cuerpo').scrollTop=y}else if(i==='ciu')ciudades()});
 $('dlg').addEventListener('input',e=>{const t=e.target;if(t.closest('#fm')){S.d[t.id]=t.type==='checkbox'?t.checked:t.value;t.closest('label').classList.remove('mal');$('err').textContent='';link()}});
+addEventListener('pageshow',vuelve);
 $('dlg').addEventListener('submit',e=>e.preventDefault());
 $('esc').innerHTML=Object.entries(C.precio).map(([n,p])=>{const a=n*C.precio[1]-p;return`<li class="${n==='3'?'top':''}"><div><b>${n} ${n==='1'?'batola':'batolas'}</b><div class="pr">${pl(p)}${a?`<s>${pl(n*C.precio[1])}</s>`:''}</div>${a?`<span class="cu">Cada una te sale en ${pl(p/n)}</span>`:''}</div>${a?`<div class="ah">Ahorras<strong>${pl(a)}</strong></div>`:''}</li>`}).join('');
 $('tramos').innerHTML=C.mayor.map(([d,p],i)=>`<p><b>${pl(p)}</b>cada una, ${C.mayor[i+1]?`de ${d} a ${C.mayor[i+1][0]-1}`:`desde ${d}`}</p>`).join('');
